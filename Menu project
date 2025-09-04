@@ -1,0 +1,179 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// ============================
+// Clase Cliente
+// ============================
+class Cliente {
+    String nombre;
+    int edad;
+    String correo;
+    String telefono;
+    String direccion;
+
+    public Cliente(String nombre, int edad, String correo, String telefono, String direccion) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.correo = correo;
+        this.telefono = telefono;
+        this.direccion = direccion;
+    }
+}
+
+// ============================
+// Clase Empleado
+// ============================
+class Empleado {
+    String nombre;
+    String cargo;
+    double salario;
+    String telefono;
+    String idEmpleado;
+
+    public Empleado(String nombre, String cargo, double salario, String telefono, String idEmpleado) {
+        this.nombre = nombre;
+        this.cargo = cargo;
+        this.salario = salario;
+        this.telefono = telefono;
+        this.idEmpleado = idEmpleado;
+    }
+}
+
+// ============================
+// Clase Libro
+// ============================
+class Libro {
+    String titulo;
+    String autor;
+    String genero;
+    String isbn;
+    int paginas;
+
+    public Libro(String titulo, String autor, String genero, String isbn, int paginas) {
+        this.titulo = titulo;
+        this.autor = autor;
+        this.genero = genero;
+        this.isbn = isbn;
+        this.paginas = paginas;
+    }
+}
+
+// ============================
+// Clase Principal
+// ============================
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Cliente> clientes = new ArrayList<>();
+        ArrayList<Empleado> empleados = new ArrayList<>();
+        ArrayList<Libro> libros = new ArrayList<>();
+        int opcion;
+
+        do {
+            System.out.println("===== MENÚ =====");
+            System.out.println("1. Crear Cliente");
+            System.out.println("2. Crear Empleado");
+            System.out.println("3. Crear Libro");
+            System.out.println("4. Validar edad de Cliente");
+            System.out.println("5. Validar nombre de Libro");
+            System.out.println("6. Salir");
+            System.out.print("Seleccione una opción: ");
+            opcion = sc.nextInt();
+            sc.nextLine(); // limpiar buffer
+
+            switch (opcion) {
+                case 1:
+                    System.out.print("Nombre: ");
+                    String nombreC = sc.nextLine();
+                    System.out.print("Edad: ");
+                    int edad = sc.nextInt(); sc.nextLine();
+                    System.out.print("Correo: ");
+                    String correo = sc.nextLine();
+                    System.out.print("Teléfono: ");
+                    String telC = sc.nextLine();
+                    System.out.print("Dirección: ");
+                    String dir = sc.nextLine();
+                    clientes.add(new Cliente(nombreC, edad, correo, telC, dir));
+                    System.out.println("Cliente creado.");
+                    break;
+
+                case 2:
+                    System.out.print("Nombre: ");
+                    String nombreE = sc.nextLine();
+                    System.out.print("Cargo: ");
+                    String cargo = sc.nextLine();
+                    System.out.print("Salario: ");
+                    double salario = sc.nextDouble(); sc.nextLine();
+                    System.out.print("Teléfono: ");
+                    String telE = sc.nextLine();
+                    System.out.print("ID Empleado: ");
+                    String id = sc.nextLine();
+                    empleados.add(new Empleado(nombreE, cargo, salario, telE, id));
+                    System.out.println("Empleado creado.");
+                    break;
+
+                case 3:
+                    System.out.print("Título: ");
+                    String titulo = sc.nextLine();
+                    System.out.print("Autor: ");
+                    String autor = sc.nextLine();
+                    System.out.print("Género: ");
+                    String genero = sc.nextLine();
+                    System.out.print("ISBN: ");
+                    String isbn = sc.nextLine();
+                    System.out.print("Páginas: ");
+                    int paginas = sc.nextInt(); sc.nextLine();
+                    libros.add(new Libro(titulo, autor, genero, isbn, paginas));
+                    System.out.println("Libro creado.");
+                    break;
+
+                case 4:
+                    System.out.print("Ingrese el nombre del cliente: ");
+                    String buscarCliente = sc.nextLine();
+                    boolean encontradoCliente = false;
+                    for (Cliente c : clientes) {
+                        if (c.nombre.equalsIgnoreCase(buscarCliente)) {
+                            if (c.edad >= 18) {
+                                System.out.println("El cliente " + c.nombre + " es mayor de edad.");
+                            } else {
+                                System.out.println("El cliente " + c.nombre + " es menor de edad.");
+                            }
+                            encontradoCliente = true;
+                            break;
+                        }
+                    }
+                    if (!encontradoCliente) {
+                        System.out.println("Cliente no encontrado.");
+                    }
+                    break;
+
+                case 5:
+                    System.out.print("Ingrese el título del libro: ");
+                    String buscarLibro = sc.nextLine();
+                    boolean encontradoLibro = false;
+                    for (Libro l : libros) {
+                        if (l.titulo.equalsIgnoreCase(buscarLibro)) {
+                            System.out.println("El libro '" + l.titulo + "' está registrado.");
+                            encontradoLibro = true;
+                            break;
+                        }
+                    }
+                    if (!encontradoLibro) {
+                        System.out.println("Libro no encontrado.");
+                    }
+                    break;
+
+                case 6:
+                    System.out.println("Saliendo...");
+                    break;
+
+                default:
+                    System.out.println("Opción no válida.");
+                    break;
+            }
+            System.out.println();
+        } while (opcion != 6);
+
+        sc.close();
+    }
+}
